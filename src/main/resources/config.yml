@@ -1,0 +1,72 @@
+# ---------------- LobbyAuth config ----------------
+lobby:
+  # Name of the Multiverse (or normal) world used as the lobby
+  world: lobby
+  # Use the spawn point set in Multiverse-Core for that world (falls back to the world's normal spawn)
+  use-multiverse-spawn: true
+
+auth:
+  min-password-length: 6
+  max-password-length: 32
+  # BCrypt cost (10-14). Higher = safer but slower.
+  bcrypt-rounds: 10
+  # Kick if not logged in after this many seconds (0 = never)
+  timeout-seconds: 120
+  # Resend the login/register message every X seconds
+  reminder-seconds: 10
+  # Kick after this many wrong passwords (0 = never)
+  max-login-attempts: 5
+  # Max accounts registered from one IP (0 = unlimited)
+  max-accounts-per-ip: 3
+  # Teleport back to the original position after a successful login/register
+  return-after-login: true
+
+session:
+  # Skip login when the same player reconnects from the same IP
+  enabled: true
+  timeout-minutes: 30
+  # false = everyone must log in again after a server restart
+  persist-across-restart: false
+
+bedrock:
+  # Floodgate players skip login (requires Floodgate installed)
+  skip-login: true
+
+restrictions:
+  freeze-movement: true
+  block-chat: true
+  block-interaction: true
+  # Commands (without /) that unlogged players may use
+  allowed-commands: [login, l, log, register, reg]
+
+messages:
+  prefix: "<gray>[<aqua>Auth</aqua>]</gray> "
+  prompt-login: "<yellow>Please log in: <white>/login <password>"
+  prompt-register: "<yellow>Please register: <white>/register <password> <password>"
+  session-resumed: "<green>Welcome back! Session resumed."
+  login-success: "<green>Logged in successfully."
+  register-success: "<green>Registered and logged in."
+  returned: "<green>Teleported back to your previous position."
+  lobby-teleported: "<green>Teleported to the lobby. Use <white>/back</white> to return."
+  already-logged-in: "<red>You are already logged in."
+  already-registered: "<red>You are already registered. Use /login <password>"
+  not-registered: "<red>You are not registered. Use /register <password> <password>"
+  not-logged-in: "<red>You must log in first."
+  wrong-password: "<red>Wrong password. Attempts left: %left%"
+  password-mismatch: "<red>Passwords do not match."
+  password-length: "<red>Password must be %min%-%max% characters."
+  ip-limit: "<red>Too many accounts from your IP."
+  usage-register: "<red>Usage: /register <password> <password>"
+  usage-login: "<red>Usage: /login <password>"
+  usage-admin: "<red>Usage: /lobbyauth <reload|unregister <player>>"
+  lobby-missing: "<red>Lobby world '%world%' is not loaded."
+  already-in-lobby: "<red>You are already in the lobby."
+  no-back-location: "<red>You have no saved position to return to."
+  command-blocked: "<red>Log in first."
+  kick-timeout: "<red>Login timed out."
+  kick-attempts: "<red>Too many wrong passwords."
+  kick-unregistered: "<red>Your account was removed."
+  no-permission: "<red>No permission."
+  reloaded: "<green>Config reloaded."
+  unregistered: "<green>Removed account %player%."
+  account-not-found: "<red>No account named %player%."

@@ -1,0 +1,28 @@
+name: LobbyAuth
+version: '1.0.0'
+main: dev.lobbyauth.LobbyAuth
+api-version: '26.3'
+description: Multiverse lobby (/lobby, /back) with built-in database login.
+softdepend: [Multiverse-Core, floodgate]
+commands:
+  lobby:
+    description: Teleport to the lobby (saves your position for /back)
+    usage: /lobby
+  back:
+    description: Return to where you were before the lobby
+    usage: /back
+  register:
+    description: Create your account
+    usage: /register <password> <password>
+    aliases: [reg]
+  login:
+    description: Log in
+    usage: /login <password>
+    aliases: [l, log]
+  lobbyauth:
+    description: Admin command
+    usage: /lobbyauth <reload|unregister <player>>
+permissions:
+  lobbyauth.admin:
+    description: Use /lobbyauth
+    default: op
